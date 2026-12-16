@@ -1,6 +1,11 @@
 /* Cosmic Merge — PewPlay original. Drop pieces into a radial gravity well;
    matching pairs merge up a ten-step chain. All graphics and sounds are
-   generated in code; no external assets or network. */
+   generated in code; no external assets or network.
+   Shell: planetarium identity (brass ring, cream panels, indigo sky),
+   zero bars — mode panel top-left, big scoreboard top-centre, red
+   fullscreen + labels/pause/sound/end top-right (fullscreen also in the
+   menu), UNDO/PULSE named buttons bottom-right. Drag to aim, release to
+   drop: no extra touch controls needed. */
 (function () {
   'use strict';
 
@@ -18,9 +23,9 @@
     { name: 'Nebula Heart',r: 136, c: '#ff8fa3', d: '#c2446b', pat: 'heart' }
   ];
   var MODES = {
-    calm:    { label: 'Calm',    anchors: 0, danger: 5,   scale: 0.94, mult: 1,   weights: [38, 32, 20, 10] },
-    classic: { label: 'Classic', anchors: 2, danger: 3,   scale: 1,    mult: 1,   weights: [34, 30, 22, 14] },
-    dense:   { label: 'Dense',   anchors: 3, danger: 2.5, scale: 1.08, mult: 1.5, weights: [30, 30, 24, 16] }
+    calm:    { label: 'Calm',    sub: 'Empty well · forgiving ring', anchors: 0, danger: 5,   scale: 0.94, mult: 1,   weights: [38, 32, 20, 10] },
+    classic: { label: 'Classic', sub: '2 anchor rocks in the well',  anchors: 2, danger: 3,   scale: 1,    mult: 1,   weights: [34, 30, 22, 14] },
+    dense:   { label: 'Dense',   sub: '3 rocks · score ×1.5',        anchors: 3, danger: 2.5, scale: 1.08, mult: 1.5, weights: [30, 30, 24, 16] }
   };
 
   function $(id) { return document.getElementById(id); }
@@ -30,6 +35,7 @@
     score: $('stat-score'), best: $('stat-best'), big: $('stat-big'),
     chipNext: $('chip-next'), chipHold: $('chip-hold'), chain: $('chain'),
     live: $('live'), record: $('record'),
+    modeName: $('hud-mode-name'), modeSub: $('hud-mode-sub'),
     ovTitle: $('ov-title'), ovName: $('ov-name'), ovText: $('ov-text'),
     ovPrimary: $('ov-primary'), ovSecondary: $('ov-secondary'), ovTertiary: $('ov-tertiary'),
     undoN: $('undo-n'), pulseN: $('pulse-n')
@@ -97,6 +103,7 @@
     aimAngle = -Math.PI / 2; aimVel = 0;
     els.start.classList.add('hidden');
     els.play.classList.remove('hidden');
+    $('app').classList.add('in-game');
     hideOverlay();
     syncModeSeg(); updateHud(); resize();
     announce(MODES[m].label + ' run started. Current piece: ' + TIERS[S.current].name + ', number ' + (S.current + 1) + '.');
@@ -173,7 +180,7 @@
     });
     if (!reduced) for (var i = 0; i < 36; i++) {
       var a = i / 36 * Math.PI * 2;
-      particles.push({ x: CX + Math.cos(a) * RING * 0.92, y: CY + Math.sin(a) * RING * 0.92, vx: -Math.cos(a) * 260, vy: -Math.sin(a) * 260, life: 0.55, c: '#8b5cf6', r: 4 });
+      particles.push({ x: CX + Math.cos(a) * RING * 0.92, y: CY + Math.sin(a) * RING * 0.92, vx: -Math.cos(a) * 260, vy: -Math.sin(a) * 260, life: 0.55, c: '#e0a81e', r: 4 });
     }
     tone(90, 0.35, 'sine', 0.12, 55);
     announce('Gravity pulse! ' + S.pulses + ' left.');
@@ -361,13 +368,15 @@
   /* ---------- HUD / overlay ---------- */
   function announce(msg) { els.live.textContent = msg; }
   function chip(el, tier) {
-    if (tier < 0) { el.textContent = '–'; el.className = 'chip empty'; el.style.background = ''; return; }
+    if (tier < 0) { el.textContent = '–'; el.className = 'sq empty'; el.style.background = ''; return; }
     el.textContent = (tier + 1) + ' ' + TIERS[tier].name;
-    el.className = 'chip';
+    el.className = 'sq';
     el.style.background = TIERS[tier].c;
   }
   function updateHud() {
     if (!S) return;
+    els.modeName.textContent = MODES[S.mode].label;
+    els.modeSub.textContent = MODES[S.mode].sub;
     els.score.textContent = S.score;
     els.best.textContent = Math.max(best(S.mode), S.score);
     els.big.textContent = S.biggest >= 0 ? (S.biggest + 1) + ' ' + TIERS[S.biggest].name : '–';
@@ -387,7 +396,7 @@
     els.chain.innerHTML = '';
     TIERS.forEach(function (t, i) {
       var s = document.createElement('span');
-      s.className = 'chain-chip'; s.style.background = t.c;
+      s.className = 'chain-dot'; s.style.background = t.c;
       s.textContent = i + 1; s.title = t.name;
       els.chain.appendChild(s);
     });
@@ -442,6 +451,7 @@
     hideOverlay();
     els.play.classList.add('hidden');
     els.start.classList.remove('hidden');
+    $('app').classList.remove('in-game');
     refreshRecord();
   }
   function pause() {
@@ -559,24 +569,62 @@
     ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
     var isDark = dark();
     var bg = ctx.createLinearGradient(0, 0, 0, h);
-    if (isDark) { bg.addColorStop(0, '#1b1444'); bg.addColorStop(1, '#120d33'); }
-    else { bg.addColorStop(0, '#eef0ff'); bg.addColorStop(1, '#ddd8ff'); }
+    if (isDark) { bg.addColorStop(0, '#241a4a'); bg.addColorStop(0.55, '#1d1438'); bg.addColorStop(1, '#120d2b'); }
+    else { bg.addColorStop(0, '#fdf3e0'); bg.addColorStop(0.6, '#fbe7cd'); bg.addColorStop(1, '#f3d3ae'); }
     ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+    /* nebula washes in the corners, behind everything */
+    [[w * 0.86, h * 0.08, Math.max(w, h) * 0.42, '255,143,163'],
+     [w * 0.08, h * 0.92, Math.max(w, h) * 0.46, '76,201,192'],
+     [w * 0.94, h * 0.9, Math.max(w, h) * 0.34, '224,168,30']].forEach(function (nb) {
+      var ng = ctx.createRadialGradient(nb[0], nb[1], 0, nb[0], nb[1], nb[2]);
+      ng.addColorStop(0, 'rgba(' + nb[3] + ',' + (isDark ? 0.2 : 0.28) + ')');
+      ng.addColorStop(1, 'rgba(' + nb[3] + ',0)');
+      ctx.fillStyle = ng; ctx.fillRect(0, 0, w, h);
+    });
+    if (w > 900) {
+      /* distant planets filling the wide sky, well clear of the ring */
+      ctx.save();
+      ctx.globalAlpha = isDark ? 0.5 : 0.42;
+      var pg = ctx.createRadialGradient(w * 0.085 - 18, h * 0.56 - 20, 8, w * 0.085, h * 0.56, 58);
+      pg.addColorStop(0, '#a8e6df'); pg.addColorStop(1, '#1d7a72');
+      ctx.beginPath(); ctx.arc(w * 0.085, h * 0.56, 56, 0, Math.PI * 2); ctx.fillStyle = pg; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(w * 0.085, h * 0.56 + 8, 86, 20, -0.28, 0, Math.PI * 2);
+      ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(224,168,30,0.8)'; ctx.stroke();
+      var mg = ctx.createRadialGradient(w * 0.925 - 12, h * 0.44 - 14, 6, w * 0.925, h * 0.44, 40);
+      mg.addColorStop(0, '#ffd9e2'); mg.addColorStop(1, '#c2446b');
+      ctx.beginPath(); ctx.arc(w * 0.925, h * 0.44, 38, 0, Math.PI * 2); ctx.fillStyle = mg; ctx.fill();
+      ctx.beginPath(); ctx.arc(w * 0.925 + 52, h * 0.44 - 44, 11, 0, Math.PI * 2);
+      ctx.fillStyle = isDark ? '#e8e4d8' : '#9a927c'; ctx.fill();
+      ctx.restore();
+    }
     ctx.translate(view.ox, view.oy); ctx.scale(view.scale, view.scale);
 
     stars.forEach(function (st) {
       var tw = reduced ? 0.7 : 0.45 + 0.35 * Math.sin(now / 900 + st.p);
       ctx.globalAlpha = tw;
-      ctx.fillStyle = isDark ? '#fff4ec' : '#8b5cf6';
+      ctx.fillStyle = isDark ? '#fff4ec' : '#7a5a10';
       ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
     });
     ctx.globalAlpha = 1;
 
     /* well */
     var well = ctx.createRadialGradient(CX, CY, 40, CX, CY, RING);
-    if (isDark) { well.addColorStop(0, 'rgba(139,92,246,0.30)'); well.addColorStop(1, 'rgba(139,92,246,0.05)'); }
-    else { well.addColorStop(0, 'rgba(139,92,246,0.22)'); well.addColorStop(1, 'rgba(139,92,246,0.04)'); }
+    if (isDark) { well.addColorStop(0, 'rgba(255,209,102,0.26)'); well.addColorStop(0.55, 'rgba(76,201,192,0.10)'); well.addColorStop(1, 'rgba(76,201,192,0.03)'); }
+    else { well.addColorStop(0, 'rgba(224,168,30,0.30)'); well.addColorStop(0.55, 'rgba(29,154,143,0.12)'); well.addColorStop(1, 'rgba(29,154,143,0.04)'); }
     ctx.beginPath(); ctx.arc(CX, CY, RING, 0, Math.PI * 2); ctx.fillStyle = well; ctx.fill();
+    /* faint orbit guides inside the well */
+    ctx.save();
+    ctx.setLineDash([3, 9]); ctx.lineWidth = 2;
+    ctx.strokeStyle = isDark ? 'rgba(255,248,234,0.16)' : 'rgba(122,90,16,0.22)';
+    [0.38, 0.62, 0.85].forEach(function (f) {
+      ctx.beginPath(); ctx.arc(CX, CY, RING * f, 0, Math.PI * 2); ctx.stroke();
+    });
+    ctx.restore();
+    /* warm heart of the well */
+    var heart = ctx.createRadialGradient(CX, CY, 0, CX, CY, 90);
+    heart.addColorStop(0, isDark ? 'rgba(255,209,102,0.5)' : 'rgba(224,168,30,0.45)');
+    heart.addColorStop(1, 'rgba(255,209,102,0)');
+    ctx.beginPath(); ctx.arc(CX, CY, 90, 0, Math.PI * 2); ctx.fillStyle = heart; ctx.fill();
 
     if (!S) return;
 
@@ -611,7 +659,7 @@
       ctx.save(); ctx.translate(px, py); ctx.rotate(aimAngle + Math.PI / 2);
       ctx.beginPath();
       ctx.moveTo(0, 20); ctx.lineTo(-15, -12); ctx.quadraticCurveTo(0, -20, 15, -12); ctx.closePath();
-      ctx.fillStyle = '#8b5cf6'; ctx.fill();
+      ctx.fillStyle = '#e0a81e'; ctx.fill();
       ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(18,12,44,0.5)'; ctx.stroke();
       ctx.beginPath(); ctx.arc(0, -2, 6.5, 0, Math.PI * 2);
       ctx.fillStyle = '#fff4ec'; ctx.fill();
@@ -622,11 +670,27 @@
 
     /* ring + danger arc */
     var dangerFrac = S.danger / MODES[S.mode].danger;
+    /* brass dial: tick marks around the ring, like a planetarium instrument */
+    ctx.save();
+    ctx.strokeStyle = isDark ? 'rgba(224,168,30,0.55)' : 'rgba(154,106,0,0.6)';
+    for (var ti = 0; ti < 60; ti++) {
+      var ta = ti / 60 * Math.PI * 2, tl = ti % 5 === 0 ? 20 : 11;
+      ctx.lineWidth = ti % 5 === 0 ? 4 : 2.5;
+      ctx.beginPath();
+      ctx.moveTo(CX + Math.cos(ta) * (RING + 9), CY + Math.sin(ta) * (RING + 9));
+      ctx.lineTo(CX + Math.cos(ta) * (RING + 9 + tl), CY + Math.sin(ta) * (RING + 9 + tl));
+      ctx.stroke();
+    }
+    ctx.restore();
     ctx.beginPath(); ctx.arc(CX, CY, RING, 0, Math.PI * 2);
     ctx.lineWidth = 7;
-    ctx.strokeStyle = dangerFrac > 0.02 ? '#ff5a4e' : (isDark ? '#8b5cf6' : '#6d3fd4');
-    ctx.globalAlpha = dangerFrac > 0.02 ? 0.35 + 0.4 * Math.abs(Math.sin(now / 160)) : 0.85;
+    ctx.strokeStyle = dangerFrac > 0.02 ? '#ff5a4e' : (isDark ? '#e0a81e' : '#b97e10');
+    ctx.globalAlpha = dangerFrac > 0.02 ? 0.35 + 0.4 * Math.abs(Math.sin(now / 160)) : 0.9;
     ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.arc(CX, CY, RING - 9, 0, Math.PI * 2);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = isDark ? 'rgba(255,248,234,0.35)' : 'rgba(122,90,16,0.4)';
+    ctx.stroke();
     if (dangerFrac > 0.02) {
       ctx.beginPath();
       ctx.arc(CX, CY, RING + 14, -Math.PI / 2, -Math.PI / 2 + dangerFrac * Math.PI * 2);
@@ -685,9 +749,13 @@
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     view.w = w; view.h = h; view.dpr = dpr;
-    view.scale = Math.min(w, h) / 1020;
+    /* keep the well clear of the HUD: mode/scoreboard/buttons on top,
+       UNDO/PULSE and the hint at the bottom */
+    var top = h <= 520 ? 92 : (w <= 640 ? 196 : 132);
+    var bottom = h <= 520 ? 14 : (w <= 640 ? 84 : 76);
+    view.scale = Math.min(w / 980, Math.max(120, h - top - bottom) / 940);
     view.ox = (w - 1000 * view.scale) / 2;
-    view.oy = (h - 1000 * view.scale) / 2;
+    view.oy = top + (h - top - bottom - 1000 * view.scale) / 2;
   }
   window.addEventListener('resize', resize);
   window.addEventListener('pewplay-theme', function () { /* next frame redraws */ });
@@ -744,6 +812,7 @@
     else if (k === 'l' || k === 'L') toggleLabels();
     else if (k === 'm' || k === 'M') toggleSound();
     else if (k === 'Escape' || k === 'p' || k === 'P') {
+      if (k === 'Escape' && fsElement()) return; /* Esc exits fullscreen, no pause */
       if (S && S.phase === 'playing') pause();
       else if (S && S.phase === 'paused') resume();
     }
@@ -794,6 +863,32 @@
     else if (overlayKind === 'over') { if (!undo()) toMenu(); }
   });
   els.ovTertiary.addEventListener('click', toMenu);
+
+  /* fullscreen: red button in-game, also in the menu. Safari iPhone has no
+     element fullscreen: button hidden; a refused request hides it too. */
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var elm = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (elm.requestFullscreen || elm.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function () {
+    btnFs.blur();
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var elm = document.documentElement;
+        pr = elm.requestFullscreen ? elm.requestFullscreen() : elm.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
+  });
 
   /* ---------- test / screenshot hooks ---------- */
   function spawn(tier, x, y, vx, vy) {

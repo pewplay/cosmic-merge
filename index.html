@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#171136">
+  <meta name="theme-color" content="#241a4a">
   <title>Cosmic Merge</title>
   <script src="ui/pewplay-theme.js"></script>
   <link rel="stylesheet" href="ui/pewplay-ui.css">
@@ -12,46 +12,55 @@
 <body>
   <main id="app">
     <section id="play" class="hidden" aria-label="Cosmic Merge play area">
-      <header id="head">
-        <div class="stat"><span class="stat-label">Score</span><span id="stat-score" class="stat-value">0</span></div>
-        <div class="stat best-stat"><span class="stat-label">Best</span><span id="stat-best" class="stat-value">0</span></div>
-        <div class="stat"><span class="stat-label">Biggest</span><span id="stat-big" class="stat-value">–</span></div>
-        <div id="slots">
-          <div class="slot"><span class="stat-label">Next</span><span class="chip" id="chip-next"></span></div>
-          <button class="slot slot-btn" id="btn-hold" type="button" aria-label="Hold or swap the current piece (H)">
-            <span class="stat-label">Hold · H</span><span class="chip empty" id="chip-hold">–</span>
-          </button>
-        </div>
-        <div class="topbar">
-          <button id="btn-undo" class="pp-iconbtn wide" type="button" aria-label="Undo last drop (U)" title="Undo last drop (U)">↩ <span id="undo-n">3</span></button>
-          <button id="btn-pulse" class="pp-iconbtn wide" type="button" aria-label="Gravity pulse toward the centre (F)" title="Gravity pulse (F)">◎ <span id="pulse-n">2</span></button>
-          <button id="btn-labels" class="pp-iconbtn" type="button" aria-label="Number labels on" aria-pressed="true" title="Number labels (L)">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L12 5l7 14h-4.2l-1.1-2.4H10.3L9.2 19H5zm6.7-5.6h2.6L12 10.2l-1.3 3.2z"/></svg>
-          </button>
-          <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
-          </button>
-          <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-          <button id="btn-end" class="pp-iconbtn" type="button" aria-label="End game">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(45 12 12)"/><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(-45 12 12)"/></svg>
-          </button>
-        </div>
-      </header>
-
       <div id="stage">
         <canvas id="game" role="img" aria-label="Cosmic Merge gravity well: drop pieces from the ring so matching pairs merge toward the centre"></canvas>
+      </div>
+
+      <div id="hud-mode">
+        <div class="mode-name" id="hud-mode-name">Classic</div>
+        <div class="mode-sub" id="hud-mode-sub">2 anchor rocks in the well</div>
         <div id="chain" aria-hidden="true"></div>
       </div>
-      <p id="hint">Move around the <strong>ring</strong>, release to drop toward the centre. Same number = merge! Sweep sideways to spin the pile. Keys: <strong>← →</strong> aim, <strong>Space</strong> drop, <strong>H</strong> hold, <strong>U</strong> undo, <strong>F</strong> pulse.</p>
+
+      <div id="scoreboard" aria-live="off">
+        <div class="sb-side sb-score-sec"><span class="sb-name">Score</span><span class="sb-score" id="stat-score">0</span></div>
+        <div class="sb-side sb-best-sec"><span class="sb-name">Best</span><span class="sb-score" id="stat-best">0</span></div>
+        <div class="sb-side sb-big-sec"><span class="sb-name">Biggest</span><span class="sb-score small" id="stat-big">–</span></div>
+        <div class="sb-side sb-next-sec"><span class="sb-name">Next</span><span class="sq" id="chip-next">–</span></div>
+        <button class="sb-side sb-hold-sec" id="btn-hold" type="button" aria-label="Hold or swap the current piece (H)"><span class="sb-name">Hold · H</span><span class="sq empty" id="chip-hold">–</span></button>
+      </div>
+
+      <div id="actions">
+        <button id="btn-undo" class="act-btn" type="button" aria-label="Undo last drop (U)">UNDO <span aria-hidden="true">↩</span> <b id="undo-n">3</b></button>
+        <button id="btn-pulse" class="act-btn" type="button" aria-label="Gravity pulse toward the centre (F)">PULSE <span aria-hidden="true">◎</span> <b id="pulse-n">2</b></button>
+      </div>
+
+      <p id="hint">Ride the <strong>ring</strong>, release to drop toward the centre. Same number = merge! Sweep sideways to spin the pile.</p>
       <p id="live" class="sr-only" aria-live="polite"></p>
     </section>
+
+    <div class="topbar">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-labels" class="pp-iconbtn game-only" type="button" aria-label="Number labels on" aria-pressed="true" title="Number labels (L)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L12 5l7 14h-4.2l-1.1-2.4H10.3L9.2 19H5zm6.7-5.6h2.6L12 10.2l-1.3 3.2z"/></svg>
+      </button>
+      <button id="btn-pause" class="pp-iconbtn game-only" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button id="btn-end" class="pp-iconbtn game-only" type="button" aria-label="End game">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(45 12 12)"/><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(-45 12 12)"/></svg>
+      </button>
+    </div>
 
     <section id="start" class="pp-start" aria-labelledby="start-title">
       <div class="pp-start-inner">
         <header class="pp-start-head">
-          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241a52"/><circle cx="26" cy="26" r="19" fill="none" stroke="#8b5cf6" stroke-width="3"/><circle cx="26" cy="26" r="10" fill="#ffc93c"/><path d="M26 19l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#241a52"/><circle cx="42" cy="14" r="5" fill="#4cc9c0"/><circle cx="11" cy="40" r="4" fill="#ff5a4e"/></svg>
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241a52"/><circle cx="26" cy="26" r="19" fill="none" stroke="#e0a81e" stroke-width="3"/><circle cx="26" cy="26" r="10" fill="#ffc93c"/><path d="M26 19l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#241a52"/><circle cx="42" cy="14" r="5" fill="#4cc9c0"/><circle cx="11" cy="40" r="4" fill="#ff5a4e"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Cosmic Merge</h1>
             <p class="pp-start-lead">No floor, no walls: your pieces fall toward the middle of a gravity well and pack into a turning little world. Merge matching pairs and grow them, step by step, into a Nebula Heart.</p>
@@ -59,7 +68,7 @@
         </header>
         <div class="pp-modes">
           <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 320 90" aria-hidden="true"><rect width="320" height="90" fill="#241a52"/><circle cx="160" cy="45" r="38" fill="none" stroke="#8b5cf6" stroke-width="3"/><circle cx="160" cy="45" r="17" fill="#8b5cf6"/><path d="M148 45a12 12 0 0 1 20-8M172 45a12 12 0 0 1-20 8" fill="none" stroke="#fff4ec" stroke-width="3" stroke-linecap="round"/><circle cx="128" cy="30" r="10" fill="#4cc9c0"/><circle cx="190" cy="62" r="12" fill="#ff8c42"/><ellipse cx="190" cy="62" rx="19" ry="5" fill="none" stroke="#ffd166" stroke-width="2.5"/><circle cx="160" cy="8" r="6" fill="#ffd166"/><circle cx="52" cy="24" r="7" fill="#ff5a4e"/><circle cx="268" cy="66" r="8" fill="#7bd88a"/><circle cx="292" cy="20" r="3" fill="#fff4ec"/><circle cx="30" cy="70" r="3" fill="#fff4ec"/></svg>
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 320 90" aria-hidden="true"><rect width="320" height="90" fill="#241a52"/><circle cx="160" cy="45" r="33" fill="none" stroke="#e0a81e" stroke-width="3"/><circle cx="160" cy="45" r="17" fill="#4cc9c0"/><path d="M148 45a12 12 0 0 1 20-8M172 45a12 12 0 0 1-20 8" fill="none" stroke="#fff4ec" stroke-width="3" stroke-linecap="round"/><circle cx="132" cy="27" r="9" fill="#4cc9c0"/><circle cx="191" cy="60" r="11" fill="#ff8c42"/><ellipse cx="191" cy="60" rx="18" ry="5" fill="none" stroke="#ffd166" stroke-width="2.5"/><circle cx="160" cy="8" r="6" fill="#ffd166"/><circle cx="52" cy="24" r="7" fill="#ff5a4e"/><circle cx="268" cy="66" r="8" fill="#7bd88a"/><circle cx="292" cy="20" r="3" fill="#fff4ec"/><circle cx="30" cy="70" r="3" fill="#fff4ec"/></svg>
             <h2 class="pp-mode-title">Drop into the well</h2>
             <p class="pp-mode-text">Aim the pod around the ring and release: the piece falls to the centre. Two of the same kind merge into the next — <strong>Mote → Pebble → Moonlet → Moon → Planet → Ringed → Star → Giant → Galaxy → Nebula Heart</strong>. Every step also carries its number and pattern, so colour is never the only clue. If the pile leans on the ring too long, the run ends. <strong>Hold</strong> swaps a piece, <strong>Undo</strong> takes back a drop, <strong>Pulse</strong> squeezes the pile inward.</p>
             <div class="pp-seg" role="group" aria-label="Mode">
@@ -77,7 +86,7 @@
     <div id="overlay" class="pp-overlay hidden">
       <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
         <div class="pp-head">
-          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241a52"/><circle cx="26" cy="26" r="19" fill="none" stroke="#8b5cf6" stroke-width="3"/><circle cx="26" cy="26" r="10" fill="#ff8fa3"/><path d="M26 33s-7-4.6-7-9.4C19 20.4 21.4 19 23.4 19c1.2 0 2.2.6 2.6 1.4.4-.8 1.4-1.4 2.6-1.4 2 0 4.4 1.4 4.4 4.6C33 28.4 26 33 26 33z" fill="#fff4ec"/></svg>
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241a52"/><circle cx="26" cy="26" r="19" fill="none" stroke="#e0a81e" stroke-width="3"/><circle cx="26" cy="26" r="10" fill="#ff8fa3"/><path d="M26 33s-7-4.6-7-9.4C19 20.4 21.4 19 23.4 19c1.2 0 2.2.6 2.6 1.4.4-.8 1.4-1.4 2.6-1.4 2 0 4.4 1.4 4.4 4.6C33 28.4 26 33 26 33z" fill="#fff4ec"/></svg>
           <div id="ov-title" class="pp-eyebrow"></div>
           <h1 id="ov-name" class="pp-title">Cosmic Merge</h1>
         </div>
