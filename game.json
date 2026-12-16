@@ -1,1 +1,117 @@
-{"$schema":"https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json","about":"Cosmic Merge is a merge puzzle with no floor and no walls. A little pod rides a glowing ring around a gravity well, and everything it drops falls toward the middle, where the pieces pack into a lumpy, slowly turning world.\n\nTwo pieces of the same kind merge into the next step: Mote, Pebble, Moonlet, Moon, Planet, Ringed, Star, Giant, Galaxy and finally the Nebula Heart. Every step carries its own number and pattern as well as its colour, so you can play by matching numbers if colours are hard to tell apart. Sweep sideways before you release to fling a piece in at an angle and spin the pile.\n\nCalm has an empty well and a forgiving ring, Classic adds two anchor rocks in the way, and Dense packs in a third rock and bigger pieces for one-and-a-half times the score. Hold swaps the current piece, Undo takes back a drop, and a gravity Pulse squeezes the whole pile inward. If the pile leans on the ring for too long, the run is over.","author":"PewPlay","category":"Puzzle","controls":[{"action":"Ride the pod around the ring","input":"Mouse move"},{"action":"Drop the current piece toward the centre","input":"Click (release)"},{"action":"Aim around the ring; lift your finger to drop","input":"Touch and drag"},{"action":"Fling the piece sideways to spin the pile","input":"Swipe along the ring"},{"action":"Move the pod around the ring","input":"Left / Right arrows or A / D"},{"action":"Drop the current piece","input":"Space / Down arrow"},{"action":"Hold or swap the current piece","input":"H"},{"action":"Undo the last drop (3 per run)","input":"U"},{"action":"Gravity pulse toward the centre","input":"F"},{"action":"Toggle the number labels","input":"L"},{"action":"Pause or resume","input":"Esc / P"},{"action":"Mute or unmute","input":"M"}],"cover":"cover.png","description":"Drop pieces from a ring into a gravity well and merge matching pairs, growing Motes into Moons, Stars, Galaxies and a Nebula Heart. Free in your browser.","draft":false,"exclude":[".gitattributes"],"faq":[{"answer":"Yes. It is completely free and runs in your browser with no download or sign-up.","question":"Is Cosmic Merge free to play?"},{"answer":"Yes. Every step of the chain carries its number (1 to 10) and its own pattern — dots, stripes, a crescent, craters, bands, a ring, a star, a spot, a spiral and a heart — so matching numbers works just as well as matching colours. Press L to hide the numbers if you want the pure challenge.","question":"Can I play if I am colour-blind?"},{"answer":"Calm has no anchor rocks, slightly smaller pieces and five seconds of ring pressure before the run ends. Classic adds two anchor rocks and a three-second limit. Dense adds a third rock, bigger pieces and a shorter limit, but every merge scores one-and-a-half times as much.","question":"What are the three modes?"},{"answer":"They vanish in a burst of light for a 750-point bonus and earn you an extra gravity Pulse, freeing up room so the run can keep going.","question":"What happens when two Nebula Hearts meet?"},{"answer":"Yes. Drag your finger around the ring to aim and lift it to drop. The well scales to fit both portrait and landscape screens, and your best score for each mode is saved on the device.","question":"Does it work on phones and tablets?"}],"howToPlay":"Pick Calm, Classic or Dense and press Start merging. Move the pointer (or drag) to ride the pod around the ring, then release to drop the piece toward the centre. Two pieces with the same number merge into the next, bigger one and score points. Sweep along the ring just before releasing to throw the piece sideways. Use Hold to swap a piece, Undo to take back a drop and Pulse to squeeze the pile inward. The run ends when the pile presses on the outer ring for too long in a row.","orientation":"any","playMode":"SinglePlayer","screenshots":["screenshots/1.png","screenshots/2.png","screenshots/3.png"],"tags":["merge","physics","puzzle","gravity","casual","space","colorblind friendly"],"tips":["Drop each piece on the side where its match already sits, so it merges on arrival instead of crowding the ring.","Keep the biggest pieces near the centre and let small ones fill the gaps around them.","A quick sideways sweep before releasing spins the whole pile — handy when two matches are separated by one stubborn rock.","Save a Pulse for when the ring starts glowing red: squeezing the pile inward buys precious seconds.","Hold is for the piece you cannot place yet. Swap it away and bring it back when its match surfaces."],"title":"Cosmic Merge"}
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "about": "Cosmic Merge is a merge puzzle with no floor and no walls. A little pod rides a glowing ring around a gravity well, and everything it drops falls toward the middle, where the pieces pack into a lumpy, slowly turning world.\n\nTwo pieces of the same kind merge into the next step: Mote, Pebble, Moonlet, Moon, Planet, Ringed, Star, Giant, Galaxy and finally the Nebula Heart. Every step carries its own number and pattern as well as its colour, so you can play by matching numbers if colours are hard to tell apart. Sweep sideways before you release to fling a piece in at an angle and spin the pile.\n\nCalm has an empty well and a forgiving ring, Classic adds two anchor rocks in the way, and Dense packs in a third rock and bigger pieces for one-and-a-half times the score. Hold swaps the current piece, Undo takes back a drop, and a gravity Pulse squeezes the whole pile inward. If the pile leans on the ring for too long, the run is over.",
+  "author": "PewPlay",
+  "category": "Puzzle",
+  "controls": [
+    {
+      "action": "Ride the pod around the ring",
+      "input": "Mouse move"
+    },
+    {
+      "action": "Drop the current piece toward the centre",
+      "input": "Click (release)"
+    },
+    {
+      "action": "Aim around the ring; lift your finger to drop",
+      "input": "Touch and drag"
+    },
+    {
+      "action": "Fling the piece sideways to spin the pile",
+      "input": "Swipe along the ring"
+    },
+    {
+      "action": "Move the pod around the ring",
+      "input": "Left / Right arrows or A / D"
+    },
+    {
+      "action": "Drop the current piece",
+      "input": "Space / Down arrow"
+    },
+    {
+      "action": "Hold or swap the current piece",
+      "input": "H"
+    },
+    {
+      "action": "Undo the last drop (3 per run)",
+      "input": "U"
+    },
+    {
+      "action": "Gravity pulse toward the centre",
+      "input": "F"
+    },
+    {
+      "action": "Toggle the number labels",
+      "input": "L"
+    },
+    {
+      "action": "Mute or unmute",
+      "input": "M"
+    },
+    {
+      "action": "Pause or resume (Esc leaves fullscreen first)",
+      "input": "Esc / P"
+    },
+    {
+      "action": "Hold, undo or pulse with the on-screen buttons",
+      "input": "Tap HOLD / UNDO / PULSE"
+    },
+    {
+      "action": "Fullscreen on or off",
+      "input": "Red button, top right"
+    }
+  ],
+  "cover": "cover.png",
+  "description": "Drop pieces from a ring into a gravity well and merge matching pairs, growing Motes into Moons, Stars, Galaxies and a Nebula Heart. Free in your browser.",
+  "draft": false,
+  "exclude": [
+    ".gitattributes"
+  ],
+  "faq": [
+    {
+      "answer": "Yes. It is completely free and runs in your browser with no download or sign-up.",
+      "question": "Is Cosmic Merge free to play?"
+    },
+    {
+      "answer": "Yes. Every step of the chain carries its number (1 to 10) and its own pattern — dots, stripes, a crescent, craters, bands, a ring, a star, a spot, a spiral and a heart — so matching numbers works just as well as matching colours. Press L to hide the numbers if you want the pure challenge.",
+      "question": "Can I play if I am colour-blind?"
+    },
+    {
+      "answer": "Calm has no anchor rocks, slightly smaller pieces and five seconds of ring pressure before the run ends. Classic adds two anchor rocks and a three-second limit. Dense adds a third rock, bigger pieces and a shorter limit, but every merge scores one-and-a-half times as much.",
+      "question": "What are the three modes?"
+    },
+    {
+      "answer": "They vanish in a burst of light for a 750-point bonus and earn you an extra gravity Pulse, freeing up room so the run can keep going.",
+      "question": "What happens when two Nebula Hearts meet?"
+    },
+    {
+      "answer": "Yes. Drag your finger around the ring to aim and lift it to drop; HOLD, UNDO and PULSE are buttons on the screen, and the red button at the top right switches fullscreen on and off where the browser supports it. The well scales to fit both portrait and landscape screens, and your best score for each mode is saved on the device.",
+      "question": "Does it work on phones and tablets?"
+    }
+  ],
+  "howToPlay": "Pick Calm, Classic or Dense and press Start merging. Move the pointer (or drag) to ride the pod around the brass ring, then release to drop the piece toward the centre. Two pieces with the same number merge into the next, bigger one and score points — the score, your best and the biggest piece so far sit in the panel at the top, with the Next piece and your Hold slot beside them. Sweep along the ring just before releasing to throw the piece sideways. Tap HOLD to swap a piece, UNDO to take back a drop and PULSE to squeeze the pile inward. The run ends when the pile presses on the outer ring for too long in a row. The red button at the top right switches fullscreen on and off.",
+  "orientation": "any",
+  "playMode": "SinglePlayer",
+  "screenshots": [
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
+  ],
+  "tags": [
+    "merge",
+    "physics",
+    "puzzle",
+    "gravity",
+    "casual",
+    "space",
+    "colorblind friendly"
+  ],
+  "tips": [
+    "Drop each piece on the side where its match already sits, so it merges on arrival instead of crowding the ring.",
+    "Keep the biggest pieces near the centre and let small ones fill the gaps around them.",
+    "A quick sideways sweep before releasing spins the whole pile — handy when two matches are separated by one stubborn rock.",
+    "Save a Pulse for when the ring starts glowing red: squeezing the pile inward buys precious seconds.",
+    "Hold is for the piece you cannot place yet. Swap it away and bring it back when its match surfaces."
+  ],
+  "title": "Cosmic Merge"
+}

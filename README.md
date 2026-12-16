@@ -6,7 +6,7 @@ Drop pieces from a ring into a gravity well and merge matching pairs, growing Mo
 
 ## How to play
 
-Pick Calm, Classic or Dense and press Start merging. Move the pointer (or drag) to ride the pod around the ring, then release to drop the piece toward the centre. Two pieces with the same number merge into the next, bigger one and score points. Sweep along the ring just before releasing to throw the piece sideways. Use Hold to swap a piece, Undo to take back a drop and Pulse to squeeze the pile inward. The run ends when the pile presses on the outer ring for too long in a row.
+Pick Calm, Classic or Dense and press Start merging. Move the pointer (or drag) to ride the pod around the brass ring, then release to drop the piece toward the centre. Two pieces with the same number merge into the next, bigger one and score points — the score, your best and the biggest piece so far sit in the panel at the top, with the Next piece and your Hold slot beside them. Sweep along the ring just before releasing to throw the piece sideways. Tap HOLD to swap a piece, UNDO to take back a drop and PULSE to squeeze the pile inward. The run ends when the pile presses on the outer ring for too long in a row. The red button at the top right switches fullscreen on and off.
 
 | Input | Action |
 |---|---|
@@ -20,8 +20,10 @@ Pick Calm, Classic or Dense and press Start merging. Move the pointer (or drag) 
 | U | Undo the last drop (3 per run) |
 | F | Gravity pulse toward the centre |
 | L | Toggle the number labels |
-| Esc / P | Pause or resume |
 | M | Mute or unmute |
+| Esc / P | Pause or resume (Esc leaves fullscreen first) |
+| Tap HOLD / UNDO / PULSE | Hold, undo or pulse with the on-screen buttons |
+| Red button, top right | Fullscreen on or off |
 
 ## Run it locally
 
