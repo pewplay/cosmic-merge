@@ -62,12 +62,21 @@
     }
   ],
   "cover": "cover.png",
-  "description": "Drop pieces from a ring into a gravity well and merge matching pairs, growing Motes into Moons, Stars, Galaxies and a Nebula Heart. Free in your browser.",
+  "seoTitle": "Cosmic Merge: Free Gravity Merge Puzzle Online",
+  "description": "Cosmic Merge is a free browser puzzle: drop pieces into a gravity well and merge matching pairs, from Motes to Moons, Stars and a Nebula Heart.",
   "draft": false,
   "exclude": [
     ".gitattributes"
   ],
   "faq": [
+    {
+      "question": "How do you play Cosmic Merge?",
+      "answer": "Aim from the ring and drop each piece so it touches another with the same number. The pair becomes a larger object, which frees space and lets you keep building toward bigger ones."
+    },
+    {
+      "question": "How many levels of pieces are in Cosmic Merge?",
+      "answer": "There are ten steps: Mote, Pebble, Moonlet, Moon, Planet, Ringed, Star, Giant, Galaxy and Nebula Heart. Each has its own number and pattern as well as a colour."
+    },
     {
       "answer": "Yes. It is completely free and runs in your browser with no download or sign-up.",
       "question": "Is Cosmic Merge free to play?"
@@ -85,11 +94,11 @@
       "question": "What happens when two Nebula Hearts meet?"
     },
     {
-      "answer": "Yes. Drag your finger around the ring to aim and lift it to drop; HOLD, UNDO and PULSE are buttons on the screen, and the red button at the top right switches fullscreen on and off where the browser supports it. The well scales to fit both portrait and landscape screens, and your best score for each mode is saved on the device.",
+      "answer": "Yes. Drag your finger around the ring to aim and lift it to drop; HOLD, UNDO and PULSE are buttons on the screen. The well scales to fit both portrait and landscape screens, and your best score for each mode is saved on the device.",
       "question": "Does it work on phones and tablets?"
     }
   ],
-  "howToPlay": "Pick Calm, Classic or Dense and press Start merging. Move the pointer (or drag) to ride the pod around the brass ring, then release to drop the piece toward the centre. Two pieces with the same number merge into the next, bigger one and score points — the score, your best and the biggest piece so far sit in the panel at the top, with the Next piece and your Hold slot beside them. Sweep along the ring just before releasing to throw the piece sideways. Tap HOLD to swap a piece, UNDO to take back a drop and PULSE to squeeze the pile inward. The run ends when the pile presses on the outer ring for too long in a row. The red button at the top right switches fullscreen on and off.",
+  "howToPlay": "Cosmic Merge is a merge puzzle where you combine matching space objects around a gravity well and build up toward the Nebula Heart. Pick Calm, Classic or Dense and press Start merging. Move the pointer or drag to ride the pod around the ring, then release to drop a piece toward the centre. Two pieces with the same number merge into the next, bigger one. Sweep along the ring just before releasing to throw a piece sideways.\n\nMerges score points, and Dense pays one and a half times. You can tap HOLD to swap a piece, UNDO to take back a drop and PULSE to squeeze the pile inward. The run ends when the pile presses on the outer ring for too long. Calm is forgiving, while Classic and Dense add anchor rocks.",
   "orientation": "any",
   "playMode": "SinglePlayer",
   "screenshots": [
